@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillSwap — peer-to-peer student skill exchange and time-credit platform.">
+  <title>SkillSwap | Learn together. Grow together.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkillSwap home"><span class="brand-mark">S</span><span>SkillSwap<span class="brand-dot">.</span><small>Learn together. Grow together.</small></span></a>
+      <span class="roll-badge">🎓 Roll No: 2601040026</span>
+      <div class="top-actions">
+        <span class="balance-pill" id="topBalance">◈ 10 credits</span>
+        <button class="btn btn-quiet" id="resetBtn">↻ Reset Demo Data</button>
+      </div>
+    </header>
+
+    <section class="memberbar">
+      <div class="member-control">
+        <label for="activeMember">ACTIVE MEMBER</label>
+        <select id="activeMember"></select>
+      </div>
+      <div class="live-time">Demo environment · No login required<br><span id="liveClock"></span></div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="marketplace">⌕ Marketplace</button>
+      <button class="tab" data-tab="sessions">▤ My Sessions</button>
+      <button class="tab" data-tab="mentor">✦ Mentor Desk</button>
+      <button class="tab" data-tab="wallet">◈ Credit Wallet</button>
+    </nav>
+
+    <main>
+      <section class="view" id="marketplaceView">
+        <div class="page-heading">
+          <div><h1>Explore skills</h1><p>Discover knowledge. Exchange your time. Earn credits.</p></div>
+          <span class="soft-badge">Student skill marketplace</span>
+        </div>
+        <div class="stats-grid two">
+          <article class="stat-card"><span>Available skills</span><strong id="skillCount">12</strong></article>
+          <article class="stat-card"><span>Open time slots</span><strong id="slotCount">0</strong></article>
+        </div>
+        <div class="filters">
+          <div class="filter-search"><label for="searchInput">SEARCH</label><input id="searchInput" type="search" placeholder="Search skills or mentors…"></div>
+          <div><label for="categoryFilter">CATEGORY</label><select id="categoryFilter"><option value="">All categories</option><option>Programming</option><option>Design</option><option>Music</option><option>Languages</option><option>Academics</option><option>Productivity</option></select></div>
+          <div><label for="levelFilter">LEVEL</label><select id="levelFilter"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          <div><label for="sortFilter">SORT BY</label><select id="sortFilter"><option value="default">Recommended</option><option value="low">Cost: Low–High</option><option value="high">Cost: High–Low</option><option value="rating">Top Rated</option></select></div>
+        </div>
+        <div class="offer-grid" id="offerGrid"></div>
+      </section>
+
+      <section class="view hidden" id="sessionsView">
+        <div class="page-heading"><div><h1>My Sessions</h1><p>Manage your learning journey and bookings.</p></div><span class="soft-badge" id="activeSessionCount">0 active</span></div>
+        <div class="filter-pills" id="sessionFilters">
+          <button class="btn btn-primary" data-status="All">All</button><button class="btn" data-status="Booked">Booked</button><button class="btn" data-status="Completed">Completed</button><button class="btn" data-status="Cancelled">Cancelled</button>
+        </div>
+        <div id="sessionList"></div>
+      </section>
+
+      <section class="view hidden" id="mentorView">
+        <div class="page-heading"><div><h1>Mentor Desk</h1><p>Share your knowledge and help others grow.</p></div></div>
+        <article class="surface form-card">
+          <h2>＋ Create a new skill offer</h2>
+          <form id="offerForm" class="form-grid">
+            <div class="span-2"><label for="offerTitle">SKILL TITLE</label><input id="offerTitle" name="title" required maxlength="65" placeholder="e.g. Python for Beginners"></div>
+            <div><label for="offerCategory">CATEGORY</label><select id="offerCategory" name="category" required><option value="">Select category</option><option>Programming</option><option>Design</option><option>Music</option><option>Languages</option><option>Academics</option><option>Productivity</option></select></div>
+            <div><label for="offerLevel">LEVEL</label><select id="offerLevel" name="level" required><option value="">Select level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+            <div><label for="offerDuration">DURATION</label><select id="offerDuration" name="duration"><option value="30">30 minutes</option><option value="60">60 minutes</option></select></div>
+            <div><label for="offerCost">CREDIT COST (1–5)</label><input id="offerCost" name="cost" type="number" min="1" max="5" value="2" required></div>
+            <div class="span-2"><label for="firstSlot">FIRST SESSION DATE & TIME</label><input id="firstSlot" name="firstSlot" type="datetime-local" required></div>
+            <div class="span-2"><label for="extraSlots">ADDITIONAL FUTURE SLOTS (OPTIONAL, ONE PER LINE)</label><textarea id="extraSlots" name="extraSlots" rows="3" placeholder="YYYY-MM-DDTHH:mm"></textarea><small>Enter one date/time per line. All slots must be in the future and within 7 days.</small></div>
+            <div class="span-2"><button class="btn btn-primary full-width" type="submit">Publish skill offer →</button></div>
+          </form>
+        </article>
+        <div class="section-heading"><h2>Incoming bookings</h2><span class="soft-badge" id="incomingCount">0</span></div>
+        <p class="helper-text">Sessions booked on your skill offers, sorted chronologically.</p>
+        <div id="incomingBookings"></div>
+      </section>
+
+      <section class="view hidden" id="walletView">
+        <div class="page-heading"><div><h1>Credit Wallet</h1><p>Your time is valuable. Every credit counts.</p></div></div>
+        <article class="wallet-hero">
+          <div class="wallet-label">Available balance</div><div class="wallet-amount" id="walletBalance">10</div><div class="wallet-subtitle">SkillSwap time credits</div>
+          <div class="wallet-reconcile">
+            <div><span>Starting balance</span><strong>10 credits</strong></div>
+            <div><span>Net ledger</span><strong id="netLedger">0 credits</strong></div>
+            <div><span>Reconciliation</span><strong class="reconcile-badge" id="reconcileBadge">✓ Balanced</strong></div>
+          </div>
+        </article>
+        <div class="stats-grid two">
+          <article class="stat-card"><span>Total earned</span><strong class="positive" id="totalEarned">+0</strong></article>
+          <article class="stat-card"><span>Total spent</span><strong id="totalSpent">0</strong></article>
+        </div>
+        <div class="section-heading"><h2>Transaction history</h2><span class="helper-text" id="ledgerCount">0 transactions</span></div>
+        <div class="surface table-wrap"><table><thead><tr><th>Date & time</th><th>Type</th><th>Reference</th><th>Credits</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
+      </section>
+    </main>
+    <footer>SkillSwap · Peer-to-peer learning, powered by time credits · Demo v1.0</footer>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
